@@ -45,7 +45,7 @@
     <h1 class="cover-title">അഗം</h1>
     <p class="cover-subtitle">ദക്ഷിണഗീതിക</p>
     <div class="cover-actions">
-      <button class="primary" id="openMagazine">മാസികയിലേക്ക് കടക്കാം ↓</button>
+      <button class="primary" id="openMagazine">സ്മരണികയിലേക്  കടക്കാം ↓</button>
       <button class="secondary" id="coverContents">ഉള്ളടക്കം കാണുക</button>
     </div>
     <div class="scroll-hint">SCROLL TO EXPLORE</div>
@@ -53,12 +53,12 @@
 </section>
 
 <section class="section-head" id="contentsHeading">
-  <div><div class="eyebrow">THE INNER SPREAD · CONTINUOUS READING</div><h2>ഉൾത്താളുകളിലേക്ക്</h2><p>ഓർമ്മകളും അനുഭവങ്ങളും എഴുത്തുകളും ചേർന്നൊരു വായനയാത്ര · പേജുകൾ താഴേക്ക് സ്ക്രോൾ ചെയ്ത് വായിക്കാം</p></div>
-  <span class="eyebrow" id="pageCount">54 PAGES</span>
+  <div><div class="eyebrow">THE INNER SPREAD · CONTINUOUS READING</div><h2>ഉൾപടർപ്പുകൾ</h2><p> പേജുകൾ താഴേക്ക് സ്ക്രോൾ ചെയ്ത് വായിക്കാം</p></div>
+  <span class="eyebrow" id="pageCount">56 PAGES</span>
 </section>
 <section class="toc" id="tocSection">
   <div class="toc-panel">
-    <div class="toc-title"><h3>ഉള്ളടക്കം</h3><button class="tool" id="viewPdfContents">PDF-ലെ സൂചിക · പേജ് 5</button></div>
+    <div class="toc-title"><h3>ഉൾപടർപ്പുകൾം</h3><button class="tool" id="viewPdfContents">PDF-ലെ സൂചിക · പേജ് 5</button></div>
     <div class="toc-grid" id="tocGrid"></div>
   </div>
 </section>
@@ -85,24 +85,39 @@
 // Keep updated.pdf beside this index.html. Audio files must be named page-01.mp3, page-02.mp3 ...
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
-const TOTAL_AUDIO_PAGES = 54;
+const TOTAL_AUDIO_PAGES = 56;
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // These links are grounded in the uploaded 54-page PDF. Add or adjust entries as the magazine's final article pagination is confirmed.
 const contents = [
-  {title:'മരം… അതൊരു അദ്ഭുതമാണ്',page:7},
-  {title:'സ്മരണാഞ്ജലി',page:9},
+  {title:'സമന്വയം',page:9},
   {title:'സഹപഥം',page:10},
   {title:'വേരുകൾ തേടി',page:11},
   {title:'എന്റെ കുട്ടിക്കാലം',page:12},
   {title:'ഇല്ലത്തെ ചില അതിഥികൾ',page:13},
   {title:'ഇതളുകൾ തളിർക്കുമ്പോൾ',page:15},
-  {title:'അശാന്തിയുടെ തീരങ്ങൾ',page:24},
+  {title:'അണയാത്ത ഓർമ്മകൾ',page:15},
+   {title:'അമ്മാത്തെ ഓർമ്മകൾ',page:15},
+   {title:'എന്റെ പ്രിയപ്പെട്ട മുത്തശ്ശി',page:15},
+   {title:'അശാന്തിയുടെ തീരങ്ങൾ',page:15},
+   {title:'നീതിയുടെ വഴിത്താരകൾ',page:15},
+  {title:'വക്കീലിനോട്   ചോദിക്കാം',page:24},
   {title:'SELF-LOVE',page:25},
-  {title:'സിനിമ… കേൾക്കുമ്പോൾ',page:42},
-  {title:'അമ്മാത്തെ ഓർമ്മകൾ',page:43},
-  {title:'PDF-ലെ പൂർണ്ണ ഉള്ളടക്കപ്പട്ടിക',page:5}
+  {title:'ടൈം ട്രാവലർ',page:42},
+  {title:'കാശിയാത്ര',page:43},
+   {title:'മോഹം',page:15}, 
+  {title:'അക്ഷരവെളിച്ചം',page:15},
+   {title:'കണ്ണിൽ പെടാത്ത ഭാഗ്യങ്ങൾ',page:15},
+   {title:'ഉപേക്ഷിക്കപ്പെട്ട ദൈവങ്ങൾ',page:15},
+  {title:'എന്റെ ദില്ലി - മുപ്പത്തിരണ്ട് വർഷത്തെ പ്രവാസം ',page:15},
+  {title:'എന്റെ ഏറ്റവും പ്രിയപ്പെട്ട അമ്മാത്ത്',page:15},
+  {title:'സീനത്ത്  ഗാഥകൾ',page:15},
+  {title:'കൗതുകം',page:15},
+  {title:'ആദ്യ അരങ്ങനുഭവത്തിന്റെ ഏഴാം വാർഷികം',page:15},
+  {title:'ഒരു പടി കൂടി',page:15},
+  {title:'അവർ അവരാകട്ടെ',page:15},
+   {title:'വേരുമ്മകൾ',page:15}
 ];
 const $ = id => document.getElementById(id);
 const pagesEl = $('pages');
