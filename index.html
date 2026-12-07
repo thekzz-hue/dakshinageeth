@@ -183,7 +183,7 @@ function makeAudioList(){
 }
 function setActivePage(n){
   activePage=n;
-  document.querySelectorAll('.page-card').forEach(el=>el.classList.toggle('is-current',Number(el.dataset.page)===n+4));
+  document.querySelectorAll('.page-card').forEach(el=>el.classList.toggle('is-current',Number(el.dataset.page)===n+5));
   const label=$('readingPosition');
   if(label)label.textContent=`CONTINUOUS READING · ${String(n).padStart(2,'0')} / ${pdfDoc?pdfDoc.numPages:TOTAL_AUDIO_PAGES}`;
   ['previousPage','previousPageBottom'].forEach(id=>{if($(id))$(id).disabled=n<=2;});
