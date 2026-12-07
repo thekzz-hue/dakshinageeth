@@ -140,10 +140,22 @@ function makeContents(){
 };
 function makeAudioList(){
   $('audioList').innerHTML='';
+
   for(let n=1;n<=TOTAL_AUDIO_PAGES;n++){
-    const row=document.createElement('div');row.className='audio-row';row.id=`audio-row-${n}`;
-    row.innerHTML=`<button type="button">പേജ് ${String(n).padStart(2,'0')} · ഓഡിയോ കേൾക്കുക</button><small>PLAY ▶</small>`;
+
+    const row=document.createElement('div');
+    row.className='audio-row';
+    row.id=`audio-row-${n}`;
+
+    const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
+
+    row.innerHTML=`
+      <button type="button">${title} · ഓഡിയോ കേൾക്കുക</button>
+      <small>PLAY ▶</small>
+    `;
+
     row.querySelector('button').addEventListener('click',()=>playPageAudio(n));
+
     $('audioList').appendChild(row);
   }
 }
