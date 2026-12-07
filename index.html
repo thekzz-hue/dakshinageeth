@@ -127,8 +127,7 @@ let pageElements = new Map(), pageRenderPromises = new Map();
 
 function pageFile(n){return `${AUDIO_DIR}page-${String(n).padStart(2,'0')}.mp3`;}
 function timeFmt(s){if(!Number.isFinite(s))return '00:00';return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
-function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',block:'start'});activePage=1;return;}
-                         const el=pageElements.get(n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n+4;}}
+function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',block:'start'});activePage=1;return;}const el=pageElements.get(n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n+4;}}
 function makeContents(){
   $('tocGrid').innerHTML='';
   contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
