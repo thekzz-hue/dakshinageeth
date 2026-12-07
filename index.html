@@ -132,7 +132,8 @@ function makeContents(){
   $('tocGrid').innerHTML='';
   contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
 }
-  const audioTitles = {
+  
+const audioTitles = {
   23: "അഭിമുഖം",
   24: "ഓർമച്ചെപ്പ്",
   25: "യാത്രാവിവരണം",
