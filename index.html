@@ -172,7 +172,11 @@ function makeAudioList(){
     51, 52, 54
   ];
 
- 
+  AUDIO_ENABLED_PAGES.forEach(n => {
+
+    const row = document.createElement('div');
+    row.className = 'audio-row';
+    row.id = `audio-row-${n}`;
 
     const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
 
