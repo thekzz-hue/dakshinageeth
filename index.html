@@ -83,7 +83,7 @@
 // Keep updated.pdf beside this index.html. Audio files must be named page-01.mp3, page-02.mp3 ...
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
-const TOTAL_AUDIO_PAGES = [9,10,11,12,13,15,23,24,25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54];
+const TOTAL_AUDIO_PAGES = 56;
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -172,7 +172,7 @@ function makeAudioList(){
     const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
 
     row.innerHTML=`
-      <button type="button">${title} .ഓഡിയോ കേൾക്കുക</button>
+      <button type="button">${title} .കേൾക്കുക</button>
 
     `;
 
@@ -198,7 +198,7 @@ function setActiveAudio(n){
 }
 async function playPageAudio(n){
   const src=pageFile(n);
-  if(activeAudioPage===n && !audio.paused){audio.pause();setActiveAudio(n);return;}
+  if(activeAudioPage===[9,10,11,12,13,15,23,24,25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54] && !audio.paused){audio.pause();setActiveAudio(n);return;}
   audio.pause();audio.src=src;activeAudioPage=n;setActiveAudio(n);setActivePage(n);scrollToPage(n);
   try{await audio.play();setActiveAudio(n);}catch(e){setActiveAudio(0);alert(`പേജ് ${n} ന്റെ ഓഡിയോ ലഭ്യമല്ല. ${src} എന്ന പേരിൽ ഫയൽ audio ഫോൾഡറിൽ ചേർക്കുക.`);}
 }
