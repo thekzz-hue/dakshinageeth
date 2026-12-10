@@ -84,6 +84,8 @@
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
 const TOTAL_AUDIO_PAGES = 56;
+// Pages where the audio button should be displayed
+const AUDIO_ENABLED_PAGES = [9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54];
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -95,9 +97,9 @@ const contents = [
   {title:'എന്റെ കുട്ടിക്കാലം',page:12},
   {title:'ഇല്ലത്തെ ചില അതിഥികൾ',page:13},
   {title:'ഇതളുകൾ തളിർക്കുമ്പോൾ',page:15},
-  {title:'അണയാത്ത ഓർമ്മകൾ',page:15},
-   {title:'അമ്മാത്തെ ഓർമ്മകൾ',page:15},
-   {title:'എന്റെ പ്രിയപ്പെട്ട മുത്തശ്ശി',page:15},
+  {title:'അണയാത്ത ഓർമ്മകൾ',page:19},
+   {title:'അമ്മാത്തെ ഓർമ്മകൾ',page:21},
+   {title:'എന്റെ പ്രിയപ്പെട്ട മുത്തശ്ശി',page:22},
    {title:'അശാന്തിയുടെ തീരങ്ങൾ',page:23},
    {title:'നീതിയുടെ വഴിത്താരകൾ',page:24},
   {title:'വക്കീലിനോട്   ചോദിക്കാം',page:25},
@@ -129,7 +131,8 @@ function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',
                          if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n;}}
 function makeContents(){
   $('tocGrid').innerHTML='';
-  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
+  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;
+                          b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
 }
   
 const audioTitles = {
@@ -145,41 +148,49 @@ const audioTitles = {
   23: "അശാന്തിയുടെ തീരങ്ങൾ",
   24: "നീതിയുടെ വഴിത്താരകൾ",
   25: "വക്കീലിനോട്   ചോദിക്കാം",
-  26: "SELF-LOVE",
-  26: " ട്രാവലർ",
-  26: "കാശിയാത്ര",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
-  26: "നാട്ടുവിശേഷങ്ങൾ",
+  27: "SELF-LOVE",
+  28: " ട്രാവലർ",
+  30: "കാശിയാത്ര",
+  32: "മോഹം",
+  34: "അക്ഷരവെളിച്ചം'",
+  35: "കണ്ണിൽ പെടാത്ത ഭാഗ്യങ്ങൾ",
+  36: "ഉപേക്ഷിക്കപ്പെട്ട ദൈവങ്ങൾ",
+  39: "എന്റെ ദില്ലി - മുപ്പത്തിരണ്ട് വർഷത്തെ പ്രവാസ",
+  41: "എന്റെ ഏറ്റവും പ്രിയപ്പെട്ട അമ്മാത്ത്',,
+  44: "സീനത്ത്  ഗാഥകൾ",
+  46: "കൗതുക",
+  49: "ആദ്യ അരങ്ങനുഭവത്തിന്റെ ഏഴാം വാർഷികം",
+  51: "ഒരു പടി കൂടി",
+  52: "അവർ അവരാകട്ട",
+  54: "വേരുമ്മകൾ"
   
     
 };
 function makeAudioList(){
-  $('audioList').innerHTML='';
+  $('audioList').innerHTML = '';
 
-  for(let n=1;n<=TOTAL_AUDIO_PAGES;n++){
+  const AUDIO_ENABLED_PAGES = [
+    9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,
+    27, 28, 30, 32, 34, 35, 36, 39, 41, 44, 46, 49,
+    51, 52, 54
+  ];
 
-    const row=document.createElement('div');
-    row.className='audio-row';
-    row.id=`audio-row-${n}`;
+  AUDIO_ENABLED_PAGES.forEach(n => {
+
+    const row = document.createElement('div');
+    row.className = 'audio-row';
+    row.id = `audio-row-${n}`;
 
     const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
 
-    row.innerHTML=`
+    row.innerHTML = `
       <button type="button">${title} .കേൾക്കുക</button>
-
     `;
 
-    row.querySelector('button').addEventListener('click',()=>playPageAudio(n));
+    row.querySelector('button').addEventListener('click', () => playPageAudio(n));
 
     $('audioList').appendChild(row);
-  }
+  });
 }
 function setActivePage(n){
   activePage=n;
@@ -203,12 +214,46 @@ async function playPageAudio(n){
   try{await audio.play();setActiveAudio(n);}catch(e){setActiveAudio(0);alert(`പേജ് ${n} ന്റെ ഓഡിയോ ലഭ്യമല്ല. ${src} എന്ന പേരിൽ ഫയൽ audio ഫോൾഡറിൽ ചേർക്കുക.`);}
 }
 function createPageShell(n){
-  const card=document.createElement('article');card.className='page-card';card.dataset.page=n;card.id=`page-${n}`;
-  card.innerHTML=`<div class="page-meta"><strong>അഗം · ദക്ഷിണഗീതിക</strong><span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span></div><canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas><div class="page-actions"><div class="page-jump"><button type="button" class="prev-page" ${n===2?'':' '}>← മുൻപത്തെ പേജ്</button><button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button></div><button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button></div>`;
-  card.querySelector('.listen-page').addEventListener('click',()=>playPageAudio(n));
-  card.querySelector('.prev-page').addEventListener('click',()=>scrollToPage(n-1));
-  card.querySelector('.next-page').addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
-  pagesEl.appendChild(card);pageElements.set(n,card);return card;
+  const card=document.createElement('article');
+  card.className='page-card';
+  card.dataset.page=n;
+  card.id=`page-${n}`;
+
+  const showAudio = AUDIO_ENABLED_PAGES.includes(n);
+
+  card.innerHTML=`
+    <div class="page-meta">
+      <strong>അഗം · ദക്ഷിണഗീതിക</strong>
+      <span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span>
+    </div>
+
+    <canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas>
+
+    <div class="page-actions">
+      <div class="page-jump">
+        <button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button>
+        <button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button>
+      </div>
+
+     ${[9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54].includes(n) ? `<button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button>` : ''}
+    </div>
+  `;
+
+  if(showAudio){
+    card.querySelector('.listen-page')
+      .addEventListener('click',()=>playPageAudio(n));
+  }
+
+  card.querySelector('.prev-page')
+    .addEventListener('click',()=>scrollToPage(n-1));
+
+  card.querySelector('.next-page')
+    .addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
+
+  pagesEl.appendChild(card);
+  pageElements.set(n,card);
+
+  return card;
 }
 async function renderPage(n){
   if(pageRenderPromises.has(n))return pageRenderPromises.get(n);
