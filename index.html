@@ -84,6 +84,8 @@
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
 const TOTAL_AUDIO_PAGES = 56;
+// Pages where the audio button should be displayed
+const AUDIO_ENABLED_PAGES = [9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25];
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -129,7 +131,8 @@ function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',
                          if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n;}}
 function makeContents(){
   $('tocGrid').innerHTML='';
-  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
+  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;
+                          b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
 }
   
 const audioTitles = {
@@ -203,12 +206,46 @@ async function playPageAudio(n){
   try{await audio.play();setActiveAudio(n);}catch(e){setActiveAudio(0);alert(`പേജ് ${n} ന്റെ ഓഡിയോ ലഭ്യമല്ല. ${src} എന്ന പേരിൽ ഫയൽ audio ഫോൾഡറിൽ ചേർക്കുക.`);}
 }
 function createPageShell(n){
-  const card=document.createElement('article');card.className='page-card';card.dataset.page=n;card.id=`page-${n}`;
-  card.innerHTML=`<div class="page-meta"><strong>അഗം · ദക്ഷിണഗീതിക</strong><span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span></div><canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas><div class="page-actions"><div class="page-jump"><button type="button" class="prev-page" ${n===2?'':' '}>← മുൻപത്തെ പേജ്</button><button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button></div><button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button></div>`;
-  card.querySelector('.listen-page').addEventListener('click',()=>playPageAudio(n));
-  card.querySelector('.prev-page').addEventListener('click',()=>scrollToPage(n-1));
-  card.querySelector('.next-page').addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
-  pagesEl.appendChild(card);pageElements.set(n,card);return card;
+  const card=document.createElement('article');
+  card.className='page-card';
+  card.dataset.page=n;
+  card.id=`page-${n}`;
+
+  const showAudio = AUDIO_ENABLED_PAGES.includes(n);
+
+  card.innerHTML=`
+    <div class="page-meta">
+      <strong>അഗം · ദക്ഷിണഗീതിക</strong>
+      <span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span>
+    </div>
+
+    <canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas>
+
+    <div class="page-actions">
+      <div class="page-jump">
+        <button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button>
+        <button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button>
+      </div>
+
+      ${showAudio ? `<button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button>` : ''}
+    </div>
+  `;
+
+  if(showAudio){
+    card.querySelector('.listen-page')
+      .addEventListener('click',()=>playPageAudio(n));
+  }
+
+  card.querySelector('.prev-page')
+    .addEventListener('click',()=>scrollToPage(n-1));
+
+  card.querySelector('.next-page')
+    .addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
+
+  pagesEl.appendChild(card);
+  pageElements.set(n,card);
+
+  return card;
 }
 async function renderPage(n){
   if(pageRenderPromises.has(n))return pageRenderPromises.get(n);
