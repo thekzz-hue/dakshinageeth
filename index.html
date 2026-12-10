@@ -60,8 +60,25 @@
     <div class="toc-grid" id="tocGrid"></div>
   </div>
 </section>
+card.innerHTML = `
+  <div class="page-meta">
+    <strong>അഗം · ദക്ഷിണഗീതിക</strong>
+    <span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span>
+  </div>
 
-<main class="reader" id="reader"><div class="page-nav" aria-label="Page navigation"><button class="tool" id="previousPage" disabled>← മുൻപത്തെ പേജ്</button><span class="eyebrow" id="readingPosition">CONTINUOUS READING</span><button class="tool" id="nextPage">അടുത്ത പേജ് →</button></div><div id="loading" class="mode-intro">മാസിക തുറക്കുന്നു…</div><div id="pages"></div><div class="page-nav" aria-label="Page navigation"><button class="tool" id="previousPageBottom" disabled>← മുൻപത്തെ പേജ്</button><button class="tool" id="nextPageBottom">അടുത്ത പേജ് →</button></div></main>
+  <canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas>
+
+  <div class="page-actions">
+    <div class="page-jump">
+      <button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button>
+      <button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button>
+    </div>
+
+    ${AUDIO_PAGES.includes(n)
+      ? `<button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button>`
+      : ''}
+  </div>
+`;</div><div id="loading" class="mode-intro">മാസിക തുറക്കുന്നു…</div><div id="pages"></div><div class="page-nav" aria-label="Page navigation"><button class="tool" id="previousPageBottom" disabled>← മുൻപത്തെ പേജ്</button><button class="tool" id="nextPageBottom">അടുത്ത പേജ് →</button></div></main>
 <footer style="text-align:center;padding:35px 15px 145px;color:#a9aa9d;font-size:12px;letter-spacing:.08em">അഗം · ദക്ഷിണഗീതിക <span style="color:#c8ad72">✦</span> തെക്കുമ്പാട് കുടുംബസംഗമം 2026</footer>
 
 <div class="floating-audio" id="floatingAudio" aria-label="Audio player">
@@ -84,6 +101,7 @@
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
 const TOTAL_AUDIO_PAGES = 56;
+  const AUDIO_PAGES = [9,10,11,23,24];
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
