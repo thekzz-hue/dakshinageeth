@@ -61,9 +61,32 @@
   </div>
 </section>
 
-<main class="reader" id="reader"><div class="page-nav" aria-label="Page navigation"><button class="tool" id="previousPage" disabled>← മുൻപത്തെ പേജ്</button><span class="eyebrow" id="readingPosition">CONTINUOUS READING</span><button class="tool" id="nextPage">അടുത്ത പേജ് →</button></div><div id="loading" class="mode-intro">മാസിക തുറക്കുന്നു…</div><div id="pages"></div><div class="page-nav" aria-label="Page navigation"><button class="tool" id="previousPageBottom" disabled>← മുൻപത്തെ പേജ്</button><button class="tool" id="nextPageBottom">അടുത്ത പേജ് →</button></div></main>
-<footer style="text-align:center;padding:35px 15px 145px;color:#a9aa9d;font-size:12px;letter-spacing:.08em">അഗം · ദക്ഷിണഗീതിക <span style="color:#c8ad72">✦</span> തെക്കുമ്പാട് കുടുംബസംഗമം 2026</footer>
 
+
+
+
+
+
+
+  
+  <div class="page-meta">
+    <strong>അഗം · ദക്ഷിണഗീതിക</strong>
+    <span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span>
+  </div>
+
+  <canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas>
+
+  <div class="page-actions">
+    <div class="page-jump">
+      <button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button>
+      <button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button>
+    </div>
+
+    ${AUDIO_PAGES.includes(n)
+      ? `<button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button>`
+      : ''}
+  </div>
+`;
 <div class="floating-audio" id="floatingAudio" aria-label="Audio player">
   <button class="round-play" id="floatPlay" aria-label="Play or pause">▶</button>
   <div class="track-info">
@@ -84,6 +107,7 @@
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
 const TOTAL_AUDIO_PAGES = 56;
+const AUDIO_PAGES = [9,10,11,12,13,15,23,24,25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54];
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -163,8 +187,7 @@ const audioTitles = {
 function makeAudioList(){
   $('audioList').innerHTML='';
 
-  for(let n=1;n<=TOTAL_AUDIO_PAGES;n++){
-
+  AUDIO_PAGES.forEach(n=>{
     const row=document.createElement('div');
     row.className='audio-row';
     row.id=`audio-row-${n}`;
@@ -172,15 +195,17 @@ function makeAudioList(){
     const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
 
     row.innerHTML=`
-      <button type="button">${title} .കേൾക്കുക</button>
-
+      <button type="button">${title} · കേൾക്കുക</button>
     `;
 
-    row.querySelector('button').addEventListener('click',()=>playPageAudio(n));
+    row.querySelector('button').addEventListener('click',()=>{
+      playPageAudio(n);
+    });
 
     $('audioList').appendChild(row);
-  }
+  });
 }
+  
 function setActivePage(n){
   activePage=n;
   document.querySelectorAll('.page-card').forEach(el=>el.classList.toggle('is-current',Number(el.dataset.page)===n+5));
@@ -191,7 +216,13 @@ function setActivePage(n){
 }
 function setActiveAudio(n){
   activeAudioPage=n;
-  document.querySelectorAll('.listen-page').forEach(b=>{const on=Number(b.dataset.page)===n;b.classList.toggle('playing',on);b.textContent=on&&!audio.paused?'Ⅱ  കേൾക്കുന്നു':'▶  കേൾക്കുക';});
+  const audioButton =
+  document.querySelector('.listen-page');
+
+if(audioButton){
+  audioButton.addEventListener('click',()=>playPageAudio(n));
+}
+                                                        b.classList.toggle('playing',on);b.textContent=on&&!audio.paused?'Ⅱ  കേൾക്കുന്നു':'▶  കേൾക്കുക';});
   document.querySelectorAll('.audio-row').forEach(el=>el.classList.toggle('active',el.id===`audio-row-${n}`));
   $('trackName').textContent=n?`അഗം · പേജ് ${String(n).padStart(2,'0')} ഓഡിയോ`:'ഓഡിയോ കേൾക്കാൻ ഒരു പേജ് തിരഞ്ഞെടുക്കുക';
   $('floatPlay').textContent=n&&!audio.paused?'Ⅱ':'▶';
