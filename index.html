@@ -83,7 +83,7 @@
 // Keep updated.pdf beside this index.html. Audio files must be named page-01.mp3, page-02.mp3 ...
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
-const TOTAL_AUDIO_PAGES = 56;
+const TOTAL_AUDIO_PAGES = [9,10,11,12,13,15,23,24,25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54];
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -115,7 +115,7 @@ const contents = [
   {title:'ആദ്യ അരങ്ങനുഭവത്തിന്റെ ഏഴാം വാർഷികം',page:49},
   {title:'ഒരു പടി കൂടി',page:51},
   {title:'അവർ അവരാകട്ടെ',page:52},
-   {title:'വേരുമ്മകൾ',page:53}
+   {title:'വേരുമ്മകൾ',page:54}
 ];
 const $ = id => document.getElementById(id);
 const pagesEl = $('pages');
