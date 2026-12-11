@@ -1,43 +1,44 @@
 # അഗം — ദക്ഷിണഗീതിക | Digital magazine website
 
-This is the continuous-scrolling PDF magazine reader. Keep `index.html` and `updated.pdf` in this same folder.
+Continuous-scrolling PDF magazine reader with story-wise audio and screen-aware page fitting.
 
-## IMPORTANT: Start the website correctly on Windows
+## Run on Windows
+1. Keep `updated.pdf` beside `index.html`.
+2. Double-click `start-magazine.bat`.
+3. Open `http://localhost:8000` in Chrome if it does not open automatically.
+4. Keep the command window open while reading.
 
-Do **not** double-click `index.html`. Chrome blocks PDF.js from loading a local PDF through a `file:///` address.
+Do not double-click `index.html`; use the local server so PDF.js can load the PDF.
 
-1. Keep `updated.pdf` in this folder, beside `index.html`.
-2. Double-click **`start-magazine.bat`**. A black command window will open and start a local web server.
-3. In Chrome, open **http://localhost:8000** (the batch file may open it automatically).
-4. Keep the black command window open while using the magazine. Close it when finished.
+## Story-wise audio setup
+Open `index.html` in a text editor and find `const STORIES = [...]`. Each story has:
+- `id`: unique story identifier
+- `title`: story title shown in the audio player
+- `page`: first PDF page of that story
+- `audioFile`: MP3 filename inside the `audio` folder, or `null` to hide the audio button
 
-If Windows says `py` is not recognised, install Python 3 from https://www.python.org/downloads/ and select **Add Python to PATH** during installation. Then run `start-magazine.bat` again. Alternatively, open PowerShell in this folder and run:
-
-```powershell
-python -m http.server 8000
+Example:
+```js
+{id:'story-01', title:'മരം… അതൊരു അദ്ഭുതമാണ്', page:7, audioFile:'story-01.mp3'}
+{id:'story-02', title:'സ്മരണാഞ്ജലി', page:9, audioFile:null}
 ```
+Put the corresponding MP3 in `audio/story-01.mp3`. The audio button appears only on the story's starting page. A single recording can cover the entire story across multiple PDF pages. Stories with `audioFile:null` show no audio button.
 
-Then visit http://localhost:8000.
+The `STORIES` list currently uses provisional article titles/page starts from the earlier PDF review. Update titles and start pages against the final draft.
+
+## Page fitting
+PDF pages preserve their original aspect ratio and scale to the available screen width and height. Desktop and mobile layouts are adjusted independently; landscape and portrait pages are both supported.
 
 ## Folder layout
-
 ```text
 digital-magazine/
 ├── index.html
 ├── updated.pdf
 ├── start-magazine.bat
 └── audio/
-    ├── page-01.mp3
-    ├── page-02.mp3
+    ├── story-01.mp3
+    ├── story-02.mp3
     └── ...
 ```
 
-The PDF's page 1 is used as the animated cover. The reader begins at PDF page 2. The contents links can be edited in the `contents` array in `index.html`.
-
-## Audio files
-
-Add one MP3 per PDF page in `audio/`, named `page-01.mp3`, `page-02.mp3`, ... `page-54.mp3`.
-
-## Internet connection
-
-The first load requires internet access because PDF.js and Malayalam fonts are loaded from CDNs.
+PDF.js and Malayalam fonts load from CDNs, so internet access is required.
