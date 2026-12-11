@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14251e">
-<title>അഗം — ദക്ഷിണഗീതിക | ഡിജിറ്റൽ സ്മരണിക</title>
+<title>അഗം — ദക്ഷിണഗീതിക | ഡിജിറ്റൽ മാസിക</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;500;700&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,11 +19,11 @@
 @keyframes coverEnter{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}@keyframes artReveal{from{opacity:0;clip-path:inset(0 50% 0 50%);transform:perspective(1000px) rotateX(14deg) scale(.96)}to{opacity:1;clip-path:inset(0);transform:perspective(1000px) rotateX(5deg)}}@keyframes fadeUp{to{opacity:1;transform:none}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(7px)}}
 .section-head{max-width:1050px;margin:0 auto;padding:58px 22px 20px;display:flex;align-items:end;justify-content:space-between;gap:20px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.25em}.section-head h2{font-family:'Noto Serif Malayalam',serif;font-size:clamp(25px,4vw,38px);font-weight:500;margin:7px 0}.section-head p{color:var(--muted);font-size:13px;margin:0}
 .toc{max-width:1050px;margin:0 auto 30px;padding:0 22px}.toc-panel{border:1px solid var(--line);background:linear-gradient(135deg,#1c2c23,#142019);padding:22px;border-radius:18px}.toc-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.toc-title h3{font-family:'Noto Serif Malayalam',serif;font-weight:500;font-size:22px;margin:0}.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toc-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;text-decoration:none;border:1px solid transparent;background:#ffffff06;border-radius:10px;padding:12px 14px;color:var(--cream);cursor:pointer}.toc-link:hover{border-color:var(--gold);background:#c8ad7210}.toc-link small{color:var(--gold);white-space:nowrap;font-size:11px}
-.reader{max-width:1050px;margin:0 auto;padding:20px 18px 150px}.page-card{position:relative;margin:0 auto 46px;padding:14px;border:1px solid #ffffff12;border-radius:16px;background:#18251f;box-shadow:0 18px 55px #0003;transition:border-color .35s,box-shadow .35s,transform .35s;scroll-margin-top:88px}.page-card.is-current{border-color:var(--gold);box-shadow:0 0 0 1px #c8ad7240,0 22px 65px #0006;transform:translateY(-2px)}.page-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;padding:2px 4px 12px}.page-meta strong{color:var(--gold);font-weight:500}.pdf-canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;min-height:180px}.page-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3px 2px}.page-actions .page-label{font-size:13px;color:#c9c7bb}.listen-page{border:1px solid var(--line);border-radius:99px;background:#203329;color:var(--cream);padding:8px 15px;cursor:pointer}.listen-page:hover,.listen-page.playing{background:var(--gold);color:#142019}.page-nav{display:flex;justify-content:center;gap:12px;margin:12px 0 28px}.page-nav button:disabled{opacity:.35;cursor:not-allowed}.page-jump{display:flex;gap:7px}.page-jump button{border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer}.page-jump button:hover{border-color:var(--gold);color:var(--gold)}
-.floating-audio{position:fixed;z-index:999;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));padding:11px 14px;background:#17251ef2;border:1px solid #c8ad7260;border-radius:16px;box-shadow:0 14px 55px #0009;backdrop-filter:blur(18px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.round-play{width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:#142019;font-size:17px;cursor:pointer}.track-info{min-width:0}.track-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-sub{font-size:11px;color:var(--muted);margin-top:3px}.track-controls{display:flex;align-items:center;gap:8px}.seek{width:100%;accent-color:var(--gold);cursor:pointer}.time{font:10px Arial,sans-serif;color:var(--muted);white-space:nowrap}.float-extra{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#ffffff08;color:var(--cream);width:34px;height:34px;border-radius:50%;cursor:pointer}.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.reader{width:min(100%,1480px);margin:0 auto;padding:20px clamp(8px,2vw,24px) 150px}.page-card{position:relative;width:min(100%,1160px);margin:0 auto 34px;padding:clamp(5px,1.2vw,14px);border:1px solid #ffffff12;border-radius:16px;background:#18251f;box-shadow:0 18px 55px #0003;transition:border-color .35s,box-shadow .35s,transform .35s;scroll-margin-top:88px}.page-card.is-current{border-color:var(--gold);box-shadow:0 0 0 1px #c8ad7240,0 22px 65px #0006;transform:translateY(-2px)}.page-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;padding:2px 4px 12px}.page-meta strong{color:var(--gold);font-weight:500}.pdf-canvas{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 190px);margin:0 auto;background:#fff;border-radius:4px;min-height:0;object-fit:contain}.page-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3px 2px}.page-actions .page-label{font-size:13px;color:#c9c7bb}.listen-page{border:1px solid var(--line);border-radius:99px;background:#203329;color:var(--cream);padding:8px 15px;cursor:pointer}.listen-page:hover,.listen-page.playing{background:var(--gold);color:#142019}.listen-story{max-width:55%;border:1px solid var(--line);border-radius:99px;background:#203329;color:var(--cream);padding:8px 14px;cursor:pointer;font-size:13px;white-space:normal}.listen-story:hover,.listen-story.playing{background:var(--gold);color:#142019}.page-actions{flex-wrap:wrap}.page-nav{display:flex;justify-content:center;gap:12px;margin:12px 0 28px}.page-nav button:disabled{opacity:.35;cursor:not-allowed}.page-jump{display:flex;gap:7px}.page-jump button{border:1px solid var(--line);background:#ffffff08;color:var(--muted);border-radius:99px;padding:7px 11px;font-size:12px;cursor:pointer}.page-jump button:hover{border-color:var(--gold);color:var(--gold)}
+.floating-audio{display:none;position:fixed;z-index:999;left:50%;bottom:14px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));padding:11px 14px;background:#17251ef2;border:1px solid #c8ad7260;border-radius:16px;box-shadow:0 14px 55px #0009;backdrop-filter:blur(18px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.floating-audio.visible{display:grid}.round-play{width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:#142019;font-size:17px;cursor:pointer}.track-info{min-width:0}.track-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-sub{font-size:11px;color:var(--muted);margin-top:3px}.track-controls{display:flex;align-items:center;gap:8px}.seek{width:100%;accent-color:var(--gold);cursor:pointer}.time{font:10px Arial,sans-serif;color:var(--muted);white-space:nowrap}.float-extra{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#ffffff08;color:var(--cream);width:34px;height:34px;border-radius:50%;cursor:pointer}.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
 .overlay{position:fixed;z-index:1500;inset:0;background:#0b120fef;backdrop-filter:blur(18px);display:none;overflow:auto}.overlay.open{display:block}.overlay-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,55px);background:#101a16f2;border-bottom:1px solid var(--line)}.overlay-head h2{font-family:'Noto Serif Malayalam',serif;font-weight:500;margin:0;font-size:24px}.overlay-content{max-width:850px;margin:35px auto;padding:0 20px 60px}.mode-intro{color:var(--muted);font-size:14px;margin-bottom:22px}.audio-list{display:grid;gap:9px}.audio-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#ffffff07}.audio-row.active{border-color:var(--gold);background:#c8ad7214}.audio-row button{background:transparent;border:0;color:var(--cream);cursor:pointer;text-align:left;flex:1}.audio-row small{color:var(--gold);white-space:nowrap}
 .fullscreen .topbar{background:#101a16f7}.error{max-width:800px;margin:20px auto;padding:15px 18px;border:1px solid #b86b5b;border-radius:10px;color:#f2c6ba;background:#3a211d}.hidden{display:none!important}
-@media(max-width:650px){.topbar{height:58px}.tool{padding:8px 10px;font-size:12px}.brand{font-size:17px}.cover{padding-top:85px}.cover-art-wrap{width:94vw}.toc-grid{grid-template-columns:1fr}.toc-panel{padding:16px}.reader{padding-left:9px;padding-right:9px}.page-card{padding:8px;margin-bottom:28px;border-radius:10px}.page-meta{padding:2px 3px 8px}.floating-audio{bottom:8px;grid-template-columns:auto minmax(0,1fr) auto;padding:9px 10px;gap:9px}.round-play{width:38px;height:38px}.float-extra .icon-btn:first-child{display:none}.time{font-size:9px}.page-actions{padding:9px 2px 2px}}
+@media(max-width:650px){.page-card{width:100%;padding:4px;margin-bottom:20px}.pdf-canvas{max-height:calc(100svh - 150px)}.reader{padding-left:4px;padding-right:4px}.topbar{height:58px}.tool{padding:8px 10px;font-size:12px}.brand{font-size:17px}.cover{padding-top:85px}.cover-art-wrap{width:94vw}.toc-grid{grid-template-columns:1fr}.toc-panel{padding:16px}.reader{padding-left:9px;padding-right:9px}.page-card{padding:8px;margin-bottom:28px;border-radius:10px}.page-meta{padding:2px 3px 8px}.floating-audio{bottom:8px;grid-template-columns:auto minmax(0,1fr) auto;padding:9px 10px;gap:9px}.round-play{width:38px;height:38px}.float-extra .icon-btn:first-child{display:none}.time{font-size:9px}.page-actions{padding:9px 2px 2px}.listen-story{max-width:100%;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -45,7 +45,7 @@
     <h1 class="cover-title">അഗം</h1>
     <p class="cover-subtitle">ദക്ഷിണഗീതിക</p>
     <div class="cover-actions">
-      <button class="primary" id="openMagazine">സ്മരണികയിലേക്  കടക്കാം ↓</button>
+      <button class="primary" id="openMagazine">മാസികയിലേക്ക് കടക്കാം ↓</button>
       <button class="secondary" id="coverContents">ഉള്ളടക്കം കാണുക</button>
     </div>
     <div class="scroll-hint">SCROLL TO EXPLORE</div>
@@ -53,12 +53,12 @@
 </section>
 
 <section class="section-head" id="contentsHeading">
-  <div><div class="eyebrow">THE INNER SPREAD · CONTINUOUS READING</div><h2>ഉൾപടർപ്പുകൾ</h2><p> പേജുകൾ താഴേക്ക് സ്ക്രോൾ ചെയ്ത് വായിക്കാം</p></div>
-  <span class="eyebrow" id="pageCount">56 PAGES</span>
+  <div><div class="eyebrow">THE INNER SPREAD · CONTINUOUS READING</div><h2>ഉൾത്താളുകളിലേക്ക്</h2><p>ഓർമ്മകളും അനുഭവങ്ങളും എഴുത്തുകളും ചേർന്നൊരു വായനയാത്ര · പേജുകൾ താഴേക്ക് സ്ക്രോൾ ചെയ്ത് വായിക്കാം</p></div>
+  <span class="eyebrow" id="pageCount">54 PAGES</span>
 </section>
 <section class="toc" id="tocSection">
   <div class="toc-panel">
-    <div class="toc-title"><h3>ഉൾപടർപ്പുകൾം</h3><button class="tool" id="viewPdfContents">PDF-ലെ സൂചിക · പേജ് 5</button></div>
+    <div class="toc-title"><h3>ഉള്ളടക്കം</h3><button class="tool" id="viewPdfContents">PDF-ലെ സൂചിക · പേജ് 5</button></div>
     <div class="toc-grid" id="tocGrid"></div>
   </div>
 </section>
@@ -69,7 +69,7 @@
 <div class="floating-audio" id="floatingAudio" aria-label="Audio player">
   <button class="round-play" id="floatPlay" aria-label="Play or pause">▶</button>
   <div class="track-info">
-    <div class="track-name" id="trackName">ഓഡിയോ കേൾക്കാൻ ഒരു പേജ് തിരഞ്ഞെടുക്കുക</div>
+    <div class="track-name" id="trackName">ഒരു കഥയുടെ ഓഡിയോ തിരഞ്ഞെടുക്കുക</div>
     <div class="track-controls"><input class="seek" id="seek" type="range" min="0" max="100" value="0" aria-label="Audio position"><span class="time" id="audioTime">00:00 / 00:00</span></div>
   </div>
   <div class="float-extra"><button class="icon-btn" id="prevTrack" title="Previous page">‹</button><button class="icon-btn" id="nextTrack" title="Next page">›</button></div>
@@ -77,195 +77,112 @@
 
 <div class="overlay" id="audioOverlay" aria-hidden="true">
   <div class="overlay-head"><h2>ഓഡിയോ പതിപ്പ്</h2><button class="tool closeOverlay">അടയ്ക്കുക ✕</button></div>
-  <div class="overlay-content"><p class="mode-intro">ഓരോ പേജിന്റെയും ശബ്ദാവിഷ്കാരം ഇവിടെ നിന്ന് തിരഞ്ഞെടുക്കാം. ഓഡിയോ പ്ലേ ചെയ്യുമ്പോൾ അതത് പേജ് വായനയിൽ പ്രത്യേകം അടയാളപ്പെടുത്തും.</p><div class="audio-list" id="audioList"></div></div>
+  <div class="overlay-content"><p class="mode-intro">ഓരോ കഥയ്ക്കും പ്രത്യേകം ശബ്ദാവിഷ്കാരം. ഓഡിയോ ലഭ്യമാക്കിയിട്ടുള്ള കഥകൾ മാത്രം ഇവിടെ കാണിക്കും.</p><div class="audio-list" id="audioList"></div><p class="mode-intro" id="noAudioStories">ഇപ്പോൾ ഓഡിയോ ചേർത്ത കഥകളില്ല.</p></div>
 </div>
 
 <script>
 'use strict';
-// Keep updated.pdf beside this index.html. Audio files must be named page-01.mp3, page-02.mp3 ...
+// Keep updated.pdf beside this index.html. Add one audio file per STORY, not per PDF page.
 const PDF_FILE = 'updated.pdf';
 const AUDIO_DIR = 'audio/';
-const TOTAL_AUDIO_PAGES = 56;
-// Pages where the audio button should be displayed
-const AUDIO_ENABLED_PAGES = [9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54];
+const FALLBACK_PAGE_COUNT = 54;
 const pdfjs = window['pdfjs-dist/build/pdf'];
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-// These links are grounded in the uploaded 54-page PDF. Add or adjust entries as the magazine's final article pagination is confirmed.
-const contents = [
-  {title:'സമന്വയം',page:9},
-  {title:'സഹപഥം',page:10},
-  {title:'വേരുകൾ തേടി',page:11},
-  {title:'എന്റെ കുട്ടിക്കാലം',page:12},
-  {title:'ഇല്ലത്തെ ചില അതിഥികൾ',page:13},
-  {title:'ഇതളുകൾ തളിർക്കുമ്പോൾ',page:15},
-  {title:'അണയാത്ത ഓർമ്മകൾ',page:19},
-   {title:'അമ്മാത്തെ ഓർമ്മകൾ',page:21},
-   {title:'എന്റെ പ്രിയപ്പെട്ട മുത്തശ്ശി',page:22},
-   {title:'അശാന്തിയുടെ തീരങ്ങൾ',page:23},
-   {title:'നീതിയുടെ വഴിത്താരകൾ',page:24},
-  {title:'വക്കീലിനോട്   ചോദിക്കാം',page:25},
-  {title:'SELF-LOVE',page:27},
-  {title:'ടൈം ട്രാവലർ',page:28},
-  {title:'കാശിയാത്ര',page:30},
-   {title:'മോഹം',page:32}, 
-  {title:'അക്ഷരവെളിച്ചം',page:34},
-   {title:'കണ്ണിൽ പെടാത്ത ഭാഗ്യങ്ങൾ',page:35},
-   {title:'ഉപേക്ഷിക്കപ്പെട്ട ദൈവങ്ങൾ',page:36},
-  {title:'എന്റെ ദില്ലി - മുപ്പത്തിരണ്ട് വർഷത്തെ പ്രവാസം ',page:39},
-  {title:'എന്റെ ഏറ്റവും പ്രിയപ്പെട്ട അമ്മാത്ത്',page:41},
-  {title:'സീനത്ത്  ഗാഥകൾ',page:44},
-  {title:'കൗതുകം',page:46},
-  {title:'ആദ്യ അരങ്ങനുഭവത്തിന്റെ ഏഴാം വാർഷികം',page:49},
-  {title:'ഒരു പടി കൂടി',page:51},
-  {title:'അവർ അവരാകട്ടെ',page:52},
-   {title:'വേരുമ്മകൾ',page:54}
+// Edit this list when the final magazine draft is ready.
+// page = first PDF page of the story. audioFile = audio filename; use null to hide its audio button.
+// Example: audioFile: 'story-01.mp3' (file goes inside the audio folder).
+const STORIES = [
+  {id:'story-01', title:'മരം… അതൊരു അദ്ഭുതമാണ്', page:7, audioFile:null},
+  {id:'story-02', title:'സ്മരണാഞ്ജലി', page:9, audioFile:null},
+  {id:'story-03', title:'സഹപഥം', page:10, audioFile:null},
+  {id:'story-04', title:'വേരുകൾ തേടി', page:11, audioFile:null},
+  {id:'story-05', title:'എന്റെ കുട്ടിക്കാലം', page:12, audioFile:null},
+  {id:'story-06', title:'ഇല്ലത്തെ ചില അതിഥികൾ', page:13, audioFile:null},
+  {id:'story-07', title:'ഇതളുകൾ തളിർക്കുമ്പോൾ', page:15, audioFile:null},
+  {id:'story-08', title:'അശാന്തിയുടെ തീരങ്ങൾ', page:24, audioFile:null},
+  {id:'story-09', title:'SELF-LOVE', page:25, audioFile:null},
+  {id:'story-10', title:'സിനിമ… കേൾക്കുമ്പോൾ', page:42, audioFile:null},
+  {id:'story-11', title:'അമ്മാത്തെ ഓർമ്മകൾ', page:43, audioFile:null}
 ];
+
+// Table of contents entries. Update titles/page numbers against the final PDF.
+const contents = STORIES.map(({title,page})=>({title,page})).concat([{title:'PDF-ലെ പൂർണ്ണ ഉള്ളടക്കപ്പട്ടിക',page:5}]);
 const $ = id => document.getElementById(id);
 const pagesEl = $('pages');
-let pdfDoc = null, activePage = 1, activeAudioPage = 0, audio = new Audio();
+let pdfDoc = null, activePage = 1, activeStoryId = null, audio = new Audio();
 audio.preload = 'metadata';
 let pageElements = new Map(), pageRenderPromises = new Map();
-
-function pageFile(n){return `${AUDIO_DIR}page-${String(n).padStart(2,'0')}.mp3`;}
+const playableStories = () => STORIES.filter(story => story.audioFile);
+function storyForPage(n){return STORIES.find(story=>story.page===n) || null;}
+function storyFile(story){return `${AUDIO_DIR}${story.audioFile}`;}
 function timeFmt(s){if(!Number.isFinite(s))return '00:00';return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
-function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',block:'start'});activePage=1;return;} const el=pageElements.get(n);
-                         if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n;}}
+function scrollToPage(n){if(n===1){$('cover').scrollIntoView({behavior:'smooth',block:'start'});activePage=1;return;}const el=pageElements.get(n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});activePage=n;}}
 function makeContents(){
   $('tocGrid').innerHTML='';
-  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;
-                          b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
+  contents.forEach(item=>{const b=document.createElement('button');b.className='toc-link';b.innerHTML=`<span>${item.title}</span><small>പേജ് ${item.page}</small>`;b.addEventListener('click',()=>{closeOverlays();scrollToPage(item.page);});$('tocGrid').appendChild(b);});
 }
-  
-const audioTitles = {
-  9:"സമന്വയം",
-  10:"സഹപഥം",
-  11:"വേരുകൾ തേടി",
-  12:"എന്റെ കുട്ടിക്കാലം",
-  13:"ഇല്ലത്തെ ചില അതിഥികൾ",
-  15:"ഇതളുകൾ തളിർക്കുമ്പോൾ",
-  19:"അണയാത്ത ഓർമ്മകൾ",
-  21:"അമ്മാത്തെ ഓർമ്മകൾ",
-  22:"എന്റെ പ്രിയപ്പെട്ട മുത്തശ്ശ",
-  23: "അശാന്തിയുടെ തീരങ്ങൾ",
-  24: "നീതിയുടെ വഴിത്താരകൾ",
-  25: "വക്കീലിനോട്   ചോദിക്കാം",
-  27: "SELF-LOVE",
-  28: " ട്രാവലർ",
-  30: "കാശിയാത്ര",
-  32: "മോഹം",
-  34: "അക്ഷരവെളിച്ചം'",
-  35: "കണ്ണിൽ പെടാത്ത ഭാഗ്യങ്ങൾ",
-  36: "ഉപേക്ഷിക്കപ്പെട്ട ദൈവങ്ങൾ",
-  39: "എന്റെ ദില്ലി - മുപ്പത്തിരണ്ട് വർഷത്തെ പ്രവാസ",
-  41: "എന്റെ ഏറ്റവും പ്രിയപ്പെട്ട അമ്മാത്ത്',,
-  44: "സീനത്ത്  ഗാഥകൾ",
-  46: "കൗതുക",
-  49: "ആദ്യ അരങ്ങനുഭവത്തിന്റെ ഏഴാം വാർഷികം",
-  51: "ഒരു പടി കൂടി",
-  52: "അവർ അവരാകട്ട",
-  54: "വേരുമ്മകൾ"
-  
-    
-};
 function makeAudioList(){
-  $('audioList').innerHTML = '';
-
-  const AUDIO_ENABLED_PAGES = [
-    9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,
-    27, 28, 30, 32, 34, 35, 36, 39, 41, 44, 46, 49,
-    51, 52, 54
-  ];
-
-  AUDIO_ENABLED_PAGES.forEach(n => {
-
-    const row = document.createElement('div');
-    row.className = 'audio-row';
-    row.id = `audio-row-${n}`;
-
-    const title = audioTitles[n] || `പേജ് ${String(n).padStart(2,'0')}`;
-
-    row.innerHTML = `
-      <button type="button">${title} .കേൾക്കുക</button>
-    `;
-
-    row.querySelector('button').addEventListener('click', () => playPageAudio(n));
-
+  $('audioList').innerHTML='';
+  const available=playableStories();
+  $('noAudioStories').classList.toggle('hidden',available.length>0);
+  available.forEach(story=>{
+    const row=document.createElement('div');row.className='audio-row';row.id=`audio-row-${story.id}`;
+    row.innerHTML=`<button type="button">${story.title}</button><small>PLAY ▶</small>`;
+    row.querySelector('button').addEventListener('click',()=>playStoryAudio(story.id));
     $('audioList').appendChild(row);
   });
 }
 function setActivePage(n){
   activePage=n;
-  document.querySelectorAll('.page-card').forEach(el=>el.classList.toggle('is-current',Number(el.dataset.page)===n+5));
+  document.querySelectorAll('.page-card').forEach(el=>el.classList.toggle('is-current',Number(el.dataset.page)===n));
   const label=$('readingPosition');
-  if(label)label.textContent=`CONTINUOUS READING · ${String(n).padStart(2,'0')} / ${pdfDoc?pdfDoc.numPages:TOTAL_AUDIO_PAGES}`;
+  if(label)label.textContent=`CONTINUOUS READING · ${String(n).padStart(2,'0')} / ${pdfDoc?pdfDoc.numPages:FALLBACK_PAGE_COUNT}`;
   ['previousPage','previousPageBottom'].forEach(id=>{if($(id))$(id).disabled=n<=2;});
   ['nextPage','nextPageBottom'].forEach(id=>{if($(id))$(id).disabled=!!pdfDoc&&n>=pdfDoc.numPages;});
 }
-function setActiveAudio(n){
-  activeAudioPage=n;
-  document.querySelectorAll('.listen-page').forEach(b=>{const on=Number(b.dataset.page)===n;b.classList.toggle('playing',on);b.textContent=on&&!audio.paused?'Ⅱ  കേൾക്കുന്നു':'▶  കേൾക്കുക';});
-  document.querySelectorAll('.audio-row').forEach(el=>el.classList.toggle('active',el.id===`audio-row-${n}`));
-  $('trackName').textContent=n?`അഗം · പേജ് ${String(n).padStart(2,'0')} ഓഡിയോ`:'ഓഡിയോ കേൾക്കാൻ ഒരു പേജ് തിരഞ്ഞെടുക്കുക';
-  $('floatPlay').textContent=n&&!audio.paused?'Ⅱ':'▶';
+function setActiveAudio(id){
+  activeStoryId=id;
+  const story=STORIES.find(item=>item.id===id);
+  document.querySelectorAll('.listen-story').forEach(b=>{const on=b.dataset.story===id;b.classList.toggle('playing',on);b.textContent=on&&!audio.paused?'Ⅱ  കേൾക്കുന്നു':'▶  ഓഡിയോ കേൾക്കുക';});
+  document.querySelectorAll('.audio-row').forEach(el=>el.classList.toggle('active',el.id===`audio-row-${id}`));
+  $('trackName').textContent=story?story.title:'ഒരു കഥയുടെ ഓഡിയോ തിരഞ്ഞെടുക്കുക';
+  $('floatPlay').textContent=story&&!audio.paused?'Ⅱ':'▶';
+  $('floatingAudio').classList.toggle('visible',!!story);
 }
-async function playPageAudio(n){
-  const src=pageFile(n);
-  if(activeAudioPage===n && !audio.paused){audio.pause();setActiveAudio(n);return;}
-  audio.pause();audio.src=src;activeAudioPage=n;setActiveAudio(n);setActivePage(n);scrollToPage(n);
-  try{await audio.play();setActiveAudio(n);}catch(e){setActiveAudio(0);alert(`പേജ് ${n} ന്റെ ഓഡിയോ ലഭ്യമല്ല. ${src} എന്ന പേരിൽ ഫയൽ audio ഫോൾഡറിൽ ചേർക്കുക.`);}
+async function playStoryAudio(id){
+  const story=STORIES.find(item=>item.id===id);
+  if(!story||!story.audioFile)return;
+  if(activeStoryId===id&&!audio.paused){audio.pause();setActiveAudio(id);return;}
+  audio.pause();audio.src=storyFile(story);setActiveAudio(id);setActivePage(story.page);scrollToPage(story.page);
+  try{await audio.play();setActiveAudio(id);}
+  catch(e){setActiveAudio(null);alert(`“${story.title}” എന്ന കഥയുടെ ഓഡിയോ ലഭ്യമല്ല. ${storyFile(story)} എന്ന പേരിൽ ഫയൽ audio ഫോൾഡറിൽ ചേർക്കുക.`);}
 }
 function createPageShell(n){
-  const card=document.createElement('article');
-  card.className='page-card';
-  card.dataset.page=n;
-  card.id=`page-${n}`;
-
-  const showAudio = AUDIO_ENABLED_PAGES.includes(n);
-
-  card.innerHTML=`
-    <div class="page-meta">
-      <strong>അഗം · ദക്ഷിണഗീതിക</strong>
-      <span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span>
-    </div>
-
-    <canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas>
-
-    <div class="page-actions">
-      <div class="page-jump">
-        <button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button>
-        <button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button>
-      </div>
-
-     ${[9, 10, 11, 12, 13, 15, 19, 21, 22, 23, 24, 25,27,28,30,32,34,35,36,39,41,44,46,49,51,52,54].includes(n) ? `<button class="listen-page" data-page="${n}">▶ കേൾക്കുക</button>` : ''}
-    </div>
-  `;
-
-  if(showAudio){
-    card.querySelector('.listen-page')
-      .addEventListener('click',()=>playPageAudio(n));
-  }
-
-  card.querySelector('.prev-page')
-    .addEventListener('click',()=>scrollToPage(n-1));
-
-  card.querySelector('.next-page')
-    .addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
-
-  pagesEl.appendChild(card);
-  pageElements.set(n,card);
-
-  return card;
+  const card=document.createElement('article');card.className='page-card';card.dataset.page=n;card.id=`page-${n}`;
+  const story=storyForPage(n);
+  const audioButton=story&&story.audioFile?`<button class="listen-story" data-story="${story.id}">▶ ഓഡിയോ കേൾക്കുക · ${story.title}</button>`:'';
+  card.innerHTML=`<div class="page-meta"><strong>അഗം · ദക്ഷിണഗീതിക</strong><span>പേജ് ${String(n).padStart(2,'0')} / ${pdfDoc.numPages}</span></div><canvas class="pdf-canvas" aria-label="PDF page ${n}"></canvas><div class="page-actions"><div class="page-jump"><button type="button" class="prev-page">← മുൻപത്തെ പേജ്</button><button type="button" class="next-page" ${n===pdfDoc.numPages?'disabled':''}>അടുത്ത പേജ് →</button></div>${audioButton}</div>`;
+  const listen=card.querySelector('.listen-story');if(listen)listen.addEventListener('click',()=>playStoryAudio(story.id));
+  card.querySelector('.prev-page').addEventListener('click',()=>scrollToPage(n-1));
+  card.querySelector('.next-page').addEventListener('click',()=>scrollToPage(Math.min(pdfDoc.numPages,n+1)));
+  pagesEl.appendChild(card);pageElements.set(n,card);return card;
 }
-async function renderPage(n){
+async function renderPage(n, force=false){
+  if(force)pageRenderPromises.delete(n);
   if(pageRenderPromises.has(n))return pageRenderPromises.get(n);
   const task=(async()=>{
     const page=await pdfDoc.getPage(n),canvas=pageElements.get(n).querySelector('canvas'),ctx=canvas.getContext('2d');
     const base=page.getViewport({scale:1});
-    const targetWidth=Math.min(1500,Math.max(320,(pagesEl.clientWidth-36)*2));
-    const scale=targetWidth/base.width,viewport=page.getViewport({scale});
-    canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
-    await page.render({canvasContext:ctx,viewport}).promise;
+    const availableWidth=Math.max(240,pagesEl.clientWidth-24);
+    const availableHeight=Math.max(260,window.innerHeight-(window.innerWidth<=650?150:190));
+    const fitScale=Math.min(availableWidth/base.width,availableHeight/base.height,1.6);
+    const cssViewport=page.getViewport({scale:fitScale});
+    const pixelRatio=Math.min(window.devicePixelRatio||1,2);
+    const renderViewport=page.getViewport({scale:fitScale*pixelRatio});
+    canvas.width=Math.ceil(renderViewport.width);canvas.height=Math.ceil(renderViewport.height);
+    canvas.style.width=`${cssViewport.width}px`;canvas.style.height=`${cssViewport.height}px`;
+    await page.render({canvasContext:ctx,viewport:renderViewport}).promise;
   })();
   pageRenderPromises.set(n,task);return task;
 }
@@ -277,9 +194,11 @@ async function loadMagazine(){
     $('pageCount').textContent=`${pdfDoc.numPages} PAGES`;
     $('loading').remove();
     const coverPage=await pdfDoc.getPage(1),cv=$('coverCanvas'),cctx=cv.getContext('2d');
-    const coverViewport=coverPage.getViewport({scale:Math.min(1.35,1000/coverPage.getViewport({scale:1}).width)});
-    cv.width=coverViewport.width;cv.height=coverViewport.height;
-    await coverPage.render({canvasContext:cctx,viewport:coverViewport}).promise;
+    const coverBase=coverPage.getViewport({scale:1});
+    const coverFit=Math.min((window.innerWidth-36)/coverBase.width,(window.innerHeight*.58)/coverBase.height,1.35);
+    const coverCss=coverPage.getViewport({scale:coverFit}),coverPixel=coverPage.getViewport({scale:coverFit*Math.min(window.devicePixelRatio||1,2)});
+    cv.width=Math.ceil(coverPixel.width);cv.height=Math.ceil(coverPixel.height);cv.style.width=`${coverCss.width}px`;cv.style.height=`${coverCss.height}px`;
+    await coverPage.render({canvasContext:cctx,viewport:coverPixel}).promise;
     // Cover is presented in the animated opening; reader continues from PDF page 2.
     for(let n=2;n<=pdfDoc.numPages;n++)createPageShell(n);
     const renderObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const n=Number(entry.target.dataset.page);renderPage(n).catch(console.error);}});},{rootMargin:'900px 0px'});
@@ -293,7 +212,7 @@ async function loadMagazine(){
 function closeOverlays(){$('audioOverlay').classList.remove('open');$('audioOverlay').setAttribute('aria-hidden','true');}
 function openAudioMode(){$('audioOverlay').classList.add('open');$('audioOverlay').setAttribute('aria-hidden','false');}
 function goToReadingPage(delta){
-  const max=pdfDoc?pdfDoc.numPages:TOTAL_AUDIO_PAGES;
+  const max=pdfDoc?pdfDoc.numPages:FALLBACK_PAGE_COUNT;
   scrollToPage(Math.min(max,Math.max(2,activePage+delta)));
 }
 ['previousPage','previousPageBottom'].forEach(id=>$(id).addEventListener('click',()=>goToReadingPage(-1)));
@@ -306,18 +225,20 @@ $('audioModeOpen').addEventListener('click',openAudioMode);
 $('audioOverlay').querySelector('.closeOverlay').addEventListener('click',closeOverlays);
 $('audioOverlay').addEventListener('click',e=>{if(e.target===$('audioOverlay'))closeOverlays();});
 $('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){alert('ഈ ബ്രൗസറിൽ full-screen ലഭ്യമല്ല.');}});
-$('floatPlay').addEventListener('click',async()=>{if(!activeAudioPage){openAudioMode();return;}if(audio.paused){try{await audio.play();}catch(e){}}else audio.pause();setActiveAudio(activeAudioPage);});
-$('prevTrack').setAttribute('aria-label','Play previous page audio');
-$('nextTrack').setAttribute('aria-label','Play next page audio');
-$('prevTrack').addEventListener('click',()=>playPageAudio(Math.max(1,(activeAudioPage||activePage)-1)));
-$('nextTrack').addEventListener('click',()=>playPageAudio(Math.min(pdfDoc?.numPages||TOTAL_AUDIO_PAGES,(activeAudioPage||activePage)+1)));
+$('floatPlay').addEventListener('click',async()=>{if(!activeStoryId){openAudioMode();return;}if(audio.paused){try{await audio.play();}catch(e){}}else audio.pause();setActiveAudio(activeStoryId);});
+function changeStory(delta){const list=playableStories();if(!list.length)return;let index=list.findIndex(item=>item.id===activeStoryId);if(index<0)index=delta>0?-1:0;const next=Math.max(0,Math.min(list.length-1,index+delta));playStoryAudio(list[next].id);}
+$('prevTrack').setAttribute('aria-label','Play previous story audio');
+$('nextTrack').setAttribute('aria-label','Play next story audio');
+$('prevTrack').addEventListener('click',()=>changeStory(-1));
+$('nextTrack').addEventListener('click',()=>changeStory(1));
 $('seek').addEventListener('input',()=>{if(audio.duration)audio.currentTime=(Number($('seek').value)/100)*audio.duration;});
 audio.addEventListener('timeupdate',()=>{if(audio.duration){$('seek').value=(audio.currentTime/audio.duration)*100;$('audioTime').textContent=`${timeFmt(audio.currentTime)} / ${timeFmt(audio.duration)}`;}});
 audio.addEventListener('loadedmetadata',()=>{$('audioTime').textContent=`00:00 / ${timeFmt(audio.duration)}`;});
-audio.addEventListener('play',()=>setActiveAudio(activeAudioPage));
-audio.addEventListener('pause',()=>setActiveAudio(activeAudioPage));
-audio.addEventListener('ended',()=>{setActiveAudio(0);$('seek').value=0;});
+audio.addEventListener('play',()=>setActiveAudio(activeStoryId));
+audio.addEventListener('pause',()=>setActiveAudio(activeStoryId));
+audio.addEventListener('ended',()=>{setActiveAudio(null);$('seek').value=0;});
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=`${max>0?(scrollY/max)*100:0}%`;},{passive:true});
+window.addEventListener('resize',()=>{if(!pdfDoc)return;pageElements.forEach((el,n)=>{if(el.querySelector('canvas').width)renderPage(n,true).catch(console.error);});});
 makeContents();makeAudioList();loadMagazine();
 </script>
 </body>
